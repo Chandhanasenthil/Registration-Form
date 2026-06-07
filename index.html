@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Registration Form</title>
+  <style>
+    body {
+      font-family: Arial;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f4f4f4;
+    }
+
+    .form-container {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      width: 300px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0;
+    }
+
+    .error {
+      color: red;
+      font-size: 12px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background: blue;
+      color: white;
+      border: none;
+      cursor: allowed;
+    }
+
+    button.enabled {
+      background: green;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="form-container">
+  <h2>Registration Form</h2>
+
+  <input type="text" id="name" placeholder="Enter your Name">
+  <div id="nameError" class="error"></div>
+
+  <input type="email" id="email" placeholder="Enter your Email">
+  <div id="emailError" class="error"></div>
+
+  <input type="password" id="password" placeholder="Enter your Password">
+  <div id="passwordError" class="error"></div>
+
+  <button id="submitBtn" disabled>Submit</button>
+</div>
+
+<script>
+  const nameInput = document.getElementById("name");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const submitBtn = document.getElementById("submitBtn");
+
+  const nameError = document.getElementById("nameError");
+  const emailError = document.getElementById("emailError");
+  const passwordError = document.getElementById("passwordError");
+
+  function validate() {
+    let valid = true;
+
+    // Name validation
+    if (nameInput.value.trim() === "") {
+      nameError.textContent = "Name is required";
+      valid = false;
+    } else {
+      nameError.textContent = "";
+    }
+
+    // Email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!emailInput.value.match(emailPattern)) {
+      emailError.textContent = "Enter valid email";
+      valid = false;
+    } else {
+      emailError.textContent = "";
+    }
+
+    // Password validation
+    if (passwordInput.value.length < 6) {
+      passwordError.textContent = "Minimum 6 characters";
+      valid = false;
+    } else {
+      passwordError.textContent = "";
+    }
+
+    // Enable / disable button
+    if (valid) {
+      submitBtn.disabled = false;
+      submitBtn.classList.add("enabled");
+    } else {
+      submitBtn.disabled = true;
+      submitBtn.classList.remove("enabled");
+    }
+  }
+
+  // Real-time validation
+  nameInput.addEventListener("input", validate);
+  emailInput.addEventListener("input", validate);
+  passwordInput.addEventListener("input", validate);
+</script>
+
+</body>
+</html>
